@@ -5,3 +5,4 @@
 [submodule "zsh/ohmyzsh"]
 	path = zsh/ohmyzsh
 	url = git@github.com:ohmyzsh/ohmyzsh.git
+	ignore = dirty
