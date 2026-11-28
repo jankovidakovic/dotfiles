@@ -38,3 +38,7 @@ include $HOME/.config/sway/etc/config.d/*
 include $HOME/.config/sway/config.d/*.conf
 
 seat seat0 xcursor_theme breeze-cursors 24
+
+assign [app_id="firefox"] workspace number 2
+assign [app_id="foot"] workspace number 1
+assign [app_id="spotify"] workspace number 5
