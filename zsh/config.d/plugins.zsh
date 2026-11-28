@@ -6,4 +6,8 @@
 plugins=(
 	git
 	ssh-agent
+	zsh-syntax-highlighting
 ) # zsh-auto-completion and zsh-substring-history-search are provided by manjaro scripts
+
+typeset -A ZSH_HIGHLIGHT_STYLES
+ZSH_HIGHLIGHT_STYLES[comment]='fg=blue'
