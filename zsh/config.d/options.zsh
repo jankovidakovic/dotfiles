@@ -1,0 +1,3 @@
+setopt numericglobsort
+setopt nobeep
+setopt histignorealldups
