@@ -1,15 +1,15 @@
 # units
 
-set $initialize_foot_server '[ -x "$(command -v foot)" ] && systemctl --now --user enable foot-server.socket && systemctl --now --user enable foot-server'
-set $initialize_swayr_daemon '[ -x "$(command -v swayrd)" ] && systemctl --now --user enable swayrd'
-set $initialize_waybar '[ -x "$(command -v waybar)" ] && (pkill -U $USER waybar || exit 0) && systemctl --now --user enable waybar && (systemctl --user start waybar || $HOME/.config/sway/usr_share/scripts/waybar.sh)'
-set $initialize_workspace_icons '[ -x "$(command -v sworkstyle)" ] && systemctl --now --user enable sworkstyle'
-set $initialize_poweralert_daemon '[ -x "$(command -v poweralertd)" ] && systemctl --now --user enable poweralertd'
-set $initialize_idlehack_daemon '[ -x "$(command -v idlehack)" ] && systemctl --now --user enable idlehack'
-set $initialize_idle_daemon '[ -x "$(command -v swayidle-conf)" ] && systemctl --now --user enable swayidle'
-set $initialize_mounting_daemon '[ -x "$(command -v pcmanfm-qt)" ] || [ -x "$(command -v pcmanfm)" ] && systemctl --now --user enable pcmanfm'
-set $initialize_way_displays '[ -x "$(command -v way-displays)" ] && systemctl --now --user enable way-displays'
-set $initialize_flashfocus 'systemctl --now --user enable flashfocus'
+set $initialize_foot_server '[ -x "$(command -v foot)" ] && systemctl --user start foot-server.socket && systemctl --user start foot-server'
+set $initialize_swayr_daemon '[ -x "$(command -v swayrd)" ] && systemctl --user start swayrd'
+set $initialize_waybar '[ -x "$(command -v waybar)" ] && (pkill -U $USER waybar || exit 0) && (systemctl --user start waybar || $HOME/.config/sway/usr_share/scripts/waybar.sh)'
+set $initialize_workspace_icons '[ -x "$(command -v sworkstyle)" ] && systemctl --user start sworkstyle'
+set $initialize_poweralert_daemon '[ -x "$(command -v poweralertd)" ] && systemctl --user start poweralertd'
+set $initialize_idlehack_daemon '[ -x "$(command -v idlehack)" ] && systemctl --user start idlehack'
+set $initialize_idle_daemon '[ -x "$(command -v swayidle-conf)" ] && systemctl --user start swayidle'
+set $initialize_mounting_daemon '[ -x "$(command -v pcmanfm-qt)" ] || [ -x "$(command -v pcmanfm)" ] && systemctl --user start pcmanfm'
+set $initialize_way_displays '[ -x "$(command -v way-displays)" ] && systemctl --user start way-displays'
+set $initialize_flashfocus 'systemctl --user start flashfocus'
 
 # autostarts
 
