@@ -16,3 +16,4 @@ alias ssh="TERM=xterm-256color ssh"
 
 alias cp="cp -i"
 alias df="df -h"
+alias gs="git status"
