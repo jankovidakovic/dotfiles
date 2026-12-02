@@ -11,12 +11,7 @@ vim.api.nvim_create_user_command('FtpluginCreate', function()
 		vim.notify('No filetype detected', vim.log.levels.WARN)
 		return
 	end
-	-- if ftplugin that sources treesitter already exists, we have nothing to do
 	local path = vim.fn.expand('~/dotfiles/nvim/ftplugin/') .. ft .. '.lua'
-	if vim.uv.fs_stat(path) then
-		vim.notify(path .. ' already exists', vim.log.levels.WARN)
-		return
-	end
 
 	-- check if the treesitter grammar actually exists for the file
 	local lang = vim.treesitter.language.get_lang(ft)
@@ -37,12 +32,16 @@ vim.api.nvim_create_user_command('FtpluginCreate', function()
 			return
 		end
 		vim.schedule(function()
-			-- save the treesitter start to a ftplugin file
-			vim.fn.mkdir(vim.fn.fnamemodify(path, ':h'), 'p')
-			local f = io.open(path, 'w')
-			f:write('vim.treesitter.start()\n')
-			f:close()
-			vim.notify('Created ' .. path)
+			if vim.uv.fs_stat(path) then
+				vim.notify(path .. ' already exists', vim.log.levels.WARN)
+			else
+				-- save the treesitter start to a ftplugin file
+				vim.fn.mkdir(vim.fn.fnamemodify(path, ':h'), 'p')
+				local f = io.open(path, 'w')
+				f:write('vim.treesitter.start()\n')
+				f:close()
+				vim.notify('Created ' .. path)
+			end
 
 			-- buffer may have been closed during install
 			if not vim.api.nvim_buf_is_valid(bufnr) then
